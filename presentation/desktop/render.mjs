@@ -6,7 +6,7 @@ import {spawn,execFileSync} from "node:child_process";
 import {once} from "node:events";
 const root=resolve(".");
 const mime={".html":"text/html",".js":"text/javascript",".css":"text/css",".svg":"image/svg+xml",".json":"application/json",".png":"image/png",".mp4":"video/mp4",".jpg":"image/jpeg"};
-const server=createServer(async(req,res)=>{try{const p=resolve(root,"."+decodeURIComponent(new URL(req.url,"http://localhost").pathname));if(!p.startsWith(root+sep)){res.writeHead(403).end();return;}res.writeHead(200,{"Content-Type":mime[extname(p)]||"application/octet-stream"});res.end(await readFile(p));}catch{res.writeHead(404).end();}});
+const server=createServer(async(req,res)=>{try{const p=resolve(root,"."+decodeURIComponent(new URL(req.url,"http://localhost").pathname));if(!p.startsWith(root+sep)){res.writeHead(403).end();return;}const body=await readFile(p);res.writeHead(200,{"Content-Type":mime[extname(p)]||"application/octet-stream"});res.end(body);}catch{res.writeHead(404).end();}});
 await new Promise(done=>server.listen(4173,"127.0.0.1",done));
 await mkdir("presentation/desktop/raw",{recursive:true});await mkdir("media",{recursive:true});
 const browser=await chromium.launch({headless:true});
@@ -31,7 +31,8 @@ await page.locator("[data-save-route]").first().click();await page.waitForTimeou
 await route("/mi-aprendizaje");await center(".course-grid");await shot("saved");
 await route("/registro");await center("#account-form");await shot("signup");
 const rawRecording=page.video();await ctx.close();
-execFileSync("ffmpeg",["-y","-loglevel","warning","-ss",String(isoStart),"-i",await rawRecording.path(),"-t","8","-vf","fps=30","-q:v","3","presentation/desktop/raw/iso-%03d.jpg"],{stdio:"inherit"});
+execFileSync("ffmpeg",["-y","-loglevel","warning","-ss",String(isoStart),"-i",await rawRecording.path(),"-vf","fps=30,tpad=stop_mode=clone:stop_duration=1","-frames:v","240","-q:v","3","presentation/desktop/raw/iso-%03d.jpg"],{stdio:"inherit"});
+await stat("presentation/desktop/raw/iso-240.jpg");
 const renderCtx=await browser.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:1});
 const film=await renderCtx.newPage();const errors=[];film.on("pageerror",e=>{errors.push(e.message);console.error("Browser:",e.message);});
 await film.goto("http://127.0.0.1:4173/presentation/desktop/film.html");await film.waitForFunction(()=>window.ready===true);
