@@ -1,4 +1,4 @@
-# Neutrón — mascota de Isótopo
+# Iso — mascota de Isótopo
 
 Interpretación vectorial original de la referencia facilitada por el propietario. Vive en la columna derecha de la portada; en móvil aparece debajo del texto.
 

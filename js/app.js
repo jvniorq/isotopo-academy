@@ -1,7 +1,7 @@
-import {mountMascot,unmountMascot} from "./mascot.js?v=1.1.2";
+import {mountMascot,unmountMascot} from "./mascot.js?v=1.1.3";
 import {courses,areas,routes,areaFor,costLabel,filterCourses} from "./catalog.js?v=1.0.5";
 import {icon,fieldArt} from "./graphics.js?v=1.0.5";
-import {esc,card,courseBanner,empty,pageTop,home,specialtiesPage,routesPage,readingPage} from "./ui.js?v=1.1.2";
+import {esc,card,courseBanner,empty,pageTop,home,specialtiesPage,routesPage,readingPage} from "./ui.js?v=1.1.3";
 import {readStorage,writeStorage,startAnimations,stopAnimations,scrollTop,initMotion} from "./animations.js?v=1.0.6";
 import * as auth from "./auth.js?v=1.0.10";
 import {config} from "./config.js?v=1.0.10";

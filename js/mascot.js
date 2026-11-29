@@ -12,10 +12,10 @@ export function greeting(user){
  return name?"¡Hola @"+name+", futur@ inge!":"¡Hola futur@ inge!";
 }
 export function mascotMarkup(){
- return `<section class="neutron" data-pose="hello" aria-label="Neutrón, tu compañero de aprendizaje">
- <div class="neutron-heading"><span class="neutron-dot"></span> NEUTRÓN <span>/ TU COMPAÑERO DE ÓRBITA</span></div>
+ return `<section class="neutron" data-pose="hello" aria-label="Iso, tu compañero de aprendizaje">
+ <div class="neutron-heading"><span class="neutron-dot"></span> ISO <span>/ TU COMPAÑERO DE ÓRBITA</span></div>
  <div class="neutron-message" role="status" aria-live="polite" aria-atomic="true"><span data-neutron-message>¡Hola futur@ inge!</span></div>
- <button class="neutron-stage" type="button" aria-label="Jugar con Neutrón: cambiar su expresión" aria-describedby="neutron-hint">
+ <button class="neutron-stage" type="button" aria-label="Jugar con Iso: cambiar su expresión" aria-describedby="neutron-hint">
  <svg class="neutron-svg" viewBox="0 0 500 440" aria-hidden="true" focusable="false">
  <defs>
  <radialGradient id="n-aura"><stop stop-color="#65e0b2" stop-opacity=".23"/><stop offset=".65" stop-color="#64ddaf" stop-opacity=".07"/><stop offset="1" stop-color="#64ddaf" stop-opacity="0"/></radialGradient>
@@ -103,7 +103,7 @@ export function mascotMarkup(){
  </g></g>
  </svg></button>
  <p id="neutron-hint" class="neutron-hint">Mueve el cursor o tócame. ¡Tengo mucho por descubrir!</p>
- <div class="neutron-controls" role="group" aria-label="Expresiones de Neutrón">${poses.map(p=>`<button type="button" data-neutron-pose="${p.id}" aria-label="${p.label}" aria-pressed="${p.id==="hello"}" title="${p.label}"><span aria-hidden="true">${p.symbol}</span><span>${p.label}</span></button>`).join("")}</div>
+ <div class="neutron-controls" role="group" aria-label="Expresiones de Iso">${poses.map(p=>`<button type="button" data-neutron-pose="${p.id}" aria-label="${p.label}" aria-pressed="${p.id==="hello"}" title="${p.label}"><span aria-hidden="true">${p.symbol}</span><span>${p.label}</span></button>`).join("")}</div>
  <button type="button" class="neutron-pause" aria-pressed="false">Pausar mascota</button>
  </section>`;
 }
