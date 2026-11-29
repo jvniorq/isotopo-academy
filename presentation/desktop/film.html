@@ -1,7 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"><style>*{margin:0}body{background:#0b2029}canvas{display:block;width:1920px;height:1080px}</style></head><body><canvas width="1920" height="1080"></canvas><script type="module">
 const c=document.querySelector('canvas'),ctx=c.getContext('2d',{alpha:false});
-const isoVideo=document.createElement('video');isoVideo.muted=true;isoVideo.preload='auto';isoVideo.src='raw/iso-motion.mp4';
-await new Promise((ok,no)=>{isoVideo.addEventListener('loadeddata',ok,{once:true});isoVideo.addEventListener('error',no,{once:true});});
+let isoFrame=null;
 const scenes=await(await fetch('scenes.json')).json();
 const names=['home','iso','iso2','catalog','search','search2','detail','detail2','specialties','routes','saved','signup'];
 const imgs={};
@@ -19,14 +18,14 @@ function screen(name,x,y,w,h,rot=0,shadow=true){
  ctx.save();ctx.translate(x+w/2,y+h/2);ctx.rotate(rot);
  if(shadow){ctx.shadowColor='#0008';ctx.shadowBlur=45;ctx.shadowOffsetY=24;}
  ctx.fillStyle='#17363e';rr(-w/2,-h/2-28,w,h+28,18);ctx.fill();ctx.shadowColor='transparent';
- ctx.save();rr(-w/2,-h/2,w,h,0);ctx.clip();ctx.drawImage(name==='iso'||name==='iso2'?isoVideo:imgs[name],-w/2,-h/2,w,h);ctx.restore();
+ ctx.save();rr(-w/2,-h/2,w,h,0);ctx.clip();ctx.drawImage(name==='iso'||name==='iso2'?isoFrame:imgs[name],-w/2,-h/2,w,h);ctx.restore();
  ctx.strokeStyle='#afe4ca55';ctx.lineWidth=1;rr(-w/2,-h/2-28,w,h+28,18);ctx.stroke();
  text('isotopo-academy.pages.dev',-w/2+22,-h/2-9,12,'#b5d0c8',400);ctx.restore();
 }
 function subtitle(s){ctx.fillStyle='#0b2029ee';rr(180,980,1560,58,24);ctx.fill();ctx.textAlign='center';text(s,960,1018,27,'#deeee5',400);ctx.textAlign='left';}
 window.renderFrame=async function(frame){
  const t=frame/30,n=Math.min(8,Math.floor(t/8)),u=t-n*8,s=scenes[n];
- if(n===1){const target=Math.min(7.96,u);if(Math.abs(isoVideo.currentTime-target)>.001){await new Promise(ok=>{isoVideo.addEventListener('seeked',ok,{once:true});isoVideo.currentTime=target;});}}
+ if(n===1){isoFrame=new Image();isoFrame.src='raw/iso-'+String(Math.min(239,Math.floor(u*30))+1).padStart(3,'0')+'.jpg';await isoFrame.decode();}
  ctx.fillStyle='#0b2029';ctx.fillRect(0,0,1920,1080);
  let g=ctx.createRadialGradient(1360,360,10,1360,360,1100);g.addColorStop(0,'#204c46');g.addColorStop(1,'#0b2029');ctx.fillStyle=g;ctx.fillRect(0,0,1920,1080);
  ctx.strokeStyle='#afe4ca0c';ctx.lineWidth=1;
