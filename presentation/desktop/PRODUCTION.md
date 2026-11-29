@@ -37,3 +37,6 @@ Main film and identical-picture narration-only version supplied. SRT and source 
 ## Verification
 CI checks codec, resolution, duration, audio stream and file size under Cloudflare's 25 MiB asset limit.
 Visual contact sheet exported at one settled frame per chapter; browser playback checked before delivery.
+
+## Review corrections
+Real recorded Iso animation replaces static poses. Internal state changes dissolve over 0.65 seconds. Additional QA frames at 13, 29, 37, 53 seconds; measured loudness and true peak validated on final AAC export.

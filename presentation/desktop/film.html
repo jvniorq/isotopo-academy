@@ -1,5 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"><style>*{margin:0}body{background:#0b2029}canvas{display:block;width:1920px;height:1080px}</style></head><body><canvas width="1920" height="1080"></canvas><script type="module">
 const c=document.querySelector('canvas'),ctx=c.getContext('2d',{alpha:false});
+const isoVideo=document.createElement('video');isoVideo.muted=true;isoVideo.preload='auto';isoVideo.src='raw/iso-motion.mp4';
+await new Promise((ok,no)=>{isoVideo.addEventListener('loadeddata',ok,{once:true});isoVideo.addEventListener('error',no,{once:true});});
 const scenes=await(await fetch('scenes.json')).json();
 const names=['home','iso','iso2','catalog','search','search2','detail','detail2','specialties','routes','saved','signup'];
 const imgs={};
@@ -17,13 +19,14 @@ function screen(name,x,y,w,h,rot=0,shadow=true){
  ctx.save();ctx.translate(x+w/2,y+h/2);ctx.rotate(rot);
  if(shadow){ctx.shadowColor='#0008';ctx.shadowBlur=45;ctx.shadowOffsetY=24;}
  ctx.fillStyle='#17363e';rr(-w/2,-h/2-28,w,h+28,18);ctx.fill();ctx.shadowColor='transparent';
- ctx.save();rr(-w/2,-h/2,w,h,0);ctx.clip();ctx.drawImage(imgs[name],-w/2,-h/2,w,h);ctx.restore();
+ ctx.save();rr(-w/2,-h/2,w,h,0);ctx.clip();ctx.drawImage(name==='iso'||name==='iso2'?isoVideo:imgs[name],-w/2,-h/2,w,h);ctx.restore();
  ctx.strokeStyle='#afe4ca55';ctx.lineWidth=1;rr(-w/2,-h/2-28,w,h+28,18);ctx.stroke();
  text('isotopo-academy.pages.dev',-w/2+22,-h/2-9,12,'#b5d0c8',400);ctx.restore();
 }
 function subtitle(s){ctx.fillStyle='#0b2029ee';rr(180,980,1560,58,24);ctx.fill();ctx.textAlign='center';text(s,960,1018,27,'#deeee5',400);ctx.textAlign='left';}
-window.renderFrame=function(frame){
+window.renderFrame=async function(frame){
  const t=frame/30,n=Math.min(8,Math.floor(t/8)),u=t-n*8,s=scenes[n];
+ if(n===1){const target=Math.min(7.96,u);if(Math.abs(isoVideo.currentTime-target)>.001){await new Promise(ok=>{isoVideo.addEventListener('seeked',ok,{once:true});isoVideo.currentTime=target;});}}
  ctx.fillStyle='#0b2029';ctx.fillRect(0,0,1920,1080);
  let g=ctx.createRadialGradient(1360,360,10,1360,360,1100);g.addColorStop(0,'#204c46');g.addColorStop(1,'#0b2029');ctx.fillStyle=g;ctx.fillRect(0,0,1920,1080);
  ctx.strokeStyle='#afe4ca0c';ctx.lineWidth=1;
@@ -53,11 +56,13 @@ window.renderFrame=function(frame){
   else if(n===4){const q=ease(u/2.4);w*=.96+.04*q;h=w/1.8;rot=-.02*(1-q);}
   else if(n===5){x+=65*(1-p);}
   else if(n===6){y+=60*(1-p);}
-  ctx.globalAlpha=p;screen(name,x,y,w,h,rot);ctx.globalAlpha=1;
+  ctx.globalAlpha=p;
+  const threshold=n===3?3.2:4;
+  if([3,4,6].includes(n)&&u>threshold&&u<threshold+.65){screen(s.asset,x,y,w,h,rot);ctx.globalAlpha=p*ease((u-threshold)/.65);screen(name,x,y,w,h,rot,false);}
+  else screen(name,x,y,w,h,rot);
+  ctx.globalAlpha=1;
   // Focused light reveal, with a restrained single sweep on the opening.
   if(n===0&&u<2.8){ctx.save();rr(x,y,w,h,16);ctx.clip();const sx=x+w*clamp(u/2.8);let light=ctx.createLinearGradient(sx-140,0,sx+140,0);light.addColorStop(0,'#afe4ca00');light.addColorStop(.5,'#afe4ca22');light.addColorStop(1,'#afe4ca00');ctx.fillStyle=light;ctx.fillRect(x,y,w,h);ctx.restore();}
-  // Mint focus marker follows the real search field, then resolves into results.
-  if(n===3&&u<3.2){const a=ease(u/1.2);ctx.strokeStyle='#afe4ca';ctx.lineWidth=3;rr(x+40,y+198,800*a,58,10);ctx.stroke();}
   subtitle(s.caption);
  }
  // A mint edge wipe bridges chapters; no black frame between real desktop views.
@@ -65,5 +70,5 @@ window.renderFrame=function(frame){
  if(t<.4){ctx.fillStyle='rgba(11,32,41,'+(1-t/.4)+')';ctx.fillRect(0,0,1920,1080);}
  if(t>71.4){ctx.fillStyle='rgba(11,32,41,'+((t-71.4)/.6)+')';ctx.fillRect(0,0,1920,1080);}
 };
-window.ready=true;window.renderFrame(90);
+await window.renderFrame(90);window.ready=true;
 </script></body></html>
