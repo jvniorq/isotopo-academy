@@ -1,0 +1,48 @@
+name: Render vertical presentation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'presentation/**'
+      - '.github/workflows/presentation.yml'
+permissions:
+  contents: write
+concurrency:
+  group: presentation-video
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare cloud recording tools
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Record and encode
+        run: node presentation/render.mjs
+      - name: Keep downloadable copy
+        uses: actions/upload-artifact@v4
+        with:
+          name: isotopo-reel-vertical
+          path: |
+            media/isotopo-reel.mp4
+            media/isotopo-reel-poster.jpg
+            media/isotopo-reel-contact.jpg
+            media/isotopo-reel-info.json
+          retention-days: 30
+      - name: Publish video files in repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media/isotopo-reel.mp4 media/isotopo-reel-poster.jpg media/isotopo-reel-contact.jpg media/isotopo-reel-info.json
+          git diff --staged --quiet && exit 0
+          git commit -m "Publish generated vertical Isotopo presentation"
+          git pull --rebase origin main
+          git push origin HEAD:main
