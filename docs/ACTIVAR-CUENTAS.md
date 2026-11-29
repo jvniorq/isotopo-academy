@@ -1,6 +1,6 @@
 # Activar cuentas reales sin instalar nada
 
-La web pública funciona desde GitHub Pages. El catálogo, filtros, rutas y favoritos locales están activos. La base Supabase y el SMTP de Brevo están configurados. El registro no requiere confirmación de correo: el propietario solicitó acceso inmediato y autorizó desactivar ese ajuste el 29 de noviembre de 2026.
+La web pública funciona desde Cloudflare Pages y conserva GitHub Pages como dirección alternativa. El catálogo, filtros, rutas y favoritos locales están activos. La base Supabase y el SMTP de Brevo están configurados. El registro no requiere confirmación de correo: el propietario solicitó acceso inmediato y autorizó desactivar ese ajuste el 29 de noviembre de 2026.
 
 ## Estado de configuración — 29 de noviembre de 2026
 
@@ -10,8 +10,8 @@ La web pública funciona desde GitHub Pages. El catálogo, filtros, rutas y favo
 - Carga inicial: 40 cursos y 40 guías editoriales.
 - Pruebas transaccionales en SQL Editor: lectura y modificación del aprendizaje propio; rechazo de inserciones para otro usuario; modificación de filas ajenas sin efecto; acceso a las 40 guías con rol autenticado; catálogo accesible y aprendizaje/guías bloqueados para visitantes.
 - Las dos identidades sintéticas usadas en las pruebas SQL y sus filas se descartaron mediante ROLLBACK. No se crearon cuentas reales de estudiantes para estas pruebas.
-- Site URL: https://jvniorq.github.io/isotopo-academy/
-- Redirecciones permitidas: esa misma URL y https://jvniorq.github.io/isotopo-academy/?recovery=1
+- Site URL: https://isotopo-academy.pages.dev/
+- Redirecciones permitidas: https://isotopo-academy.pages.dev/, https://isotopo-academy.pages.dev/?recovery=1 y las dos direcciones equivalentes de GitHub Pages.
 - Email/Password habilitado en Supabase, confirmación de correo desactivada (guardada y comprobada tras recargar el panel) y longitud mínima de contraseña: 12 caracteres.
 - Remitente verificado en Brevo: **Isótopo Academy**, correo autorizado por el propietario: oswer9905@gmail.com. La cuenta dispone de 300 envíos diarios. Identidad y teléfono verificados; el propietario creó la clave SMTP y la guardó directamente en Supabase. El panel confirma SMTP activado y contraseña almacenada. La prueba inicial devolvió SMTP 535. El 28 de noviembre se verificó en Brevo la clave `isotopo-academy` con estado Activa y vencimiento el 28/11/2027; Supabase conservó la configuración guardada tras recargar. La entrega real aún no se ha comprobado.
 - Contacto de privacidad publicado con autorización: oswer9905@gmail.com.

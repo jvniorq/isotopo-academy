@@ -2,7 +2,7 @@
 
 Plataforma en español para explorar 40 cursos relacionados con ingeniería nuclear.
 
-**[Abrir la web](https://jvniorq.github.io/isotopo-academy/)**
+**[Abrir la web](https://isotopo-academy.pages.dev/)**
 
 ## Incluido
 
@@ -26,7 +26,7 @@ Los cursos originales pertenecen a sus instituciones. Isótopo organiza metadato
 
 ## Trabajar solo desde GitHub
 
-Se puede editar cualquier archivo desde GitHub o github.dev. GitHub Pages publica main desde la raíz; no hay compilación ni instalación local. Las pruebas se ejecutan en runners de GitHub con Node.js 22.
+Se puede editar cualquier archivo desde GitHub o github.dev. Cloudflare Pages publica main desde la raíz en https://isotopo-academy.pages.dev/; GitHub Pages conserva la dirección alternativa https://jvniorq.github.io/isotopo-academy/. no hay compilación ni instalación local. Las pruebas se ejecutan en runners de GitHub con Node.js 22.
 
 - index.html: estructura base, navegación y tipografías.
 - styles.css: diseño adaptable.
