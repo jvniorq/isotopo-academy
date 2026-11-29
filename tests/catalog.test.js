@@ -59,3 +59,15 @@ test("HTML output escapes text and exposes functional destinations",()=>{
  const savedCard=card(courses[0],new Set([1]));
  assert(savedCard.includes('aria-pressed="true"'));assert(savedCard.includes('href="#/curso/1"'));
 });
+
+test("every course banner exists and is a standalone local SVG",async()=>{
+ const seen=new Set();
+ for(const c of courses){
+  const svg=await readFile(new URL("../assets/courses/course-"+c.id+".svg",import.meta.url),"utf8");
+  assert(svg.startsWith('<svg'));assert(svg.includes('viewBox="0 0 660 320"'));
+  assert(!/NaN|Infinity|undefined|<script|https?:.*href=/.test(svg));
+  assert(card(c).includes('src="./assets/courses/course-'+c.id+'.svg"'));
+  seen.add(svg);
+ }
+ assert.equal(seen.size,40);
+});

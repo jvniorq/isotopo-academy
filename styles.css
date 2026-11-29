@@ -18,3 +18,13 @@
 @media(max-width:700px){.specialty{min-height:250px}.specialty .count{font-size:9px}.specialty .icon{margin-top:17px}.specialty-link .icon{margin-top:0}.course-provider{white-space:normal}.course-cost{max-width:57%}.catalog-layout .course-cost{max-width:100%;text-align:left}.catalog-layout .course-art-label{font-size:8px;max-width:calc(100% - 20px);letter-spacing:.08em}.dashboard-tabs{gap:18px;flex-wrap:wrap}.dashboard-tabs button{font-size:14px}.catalog-search input{padding-right:15px}}
 
 @media(max-width:540px){.catalog-layout .course-grid{grid-template-columns:1fr;gap:22px}.catalog-layout .course-art{height:180px}.catalog-layout .course-art .field-art{height:320px;margin-top:-70px}.catalog-layout .course-body{padding:24px}.catalog-layout .course-body h3{font-size:22px}.catalog-layout .course-body p{font-size:16px}.catalog-layout .course-meta{font-size:11px}.catalog-layout .course-provider{display:block;max-width:55%}.catalog-layout .course-art-label{font-size:10px;left:24px}.catalog-layout .course-cost{max-width:45%;text-align:right}.catalog-layout .course-details{font-size:13px}}
+
+/* Course-specific editorial illustrations */
+.course-banner{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.course-card:hover .course-banner{transform:scale(1.045)}
+.course-art-label{left:auto;right:17px;bottom:12px;letter-spacing:.08em;font-size:10px;max-width:60%;text-align:right}
+.course-banner-detail{height:auto;aspect-ratio:660/320;border:1px solid #8cbfb126;border-radius:12px}
+.design-credit{border-top:1px solid #ffffff0d;text-align:center;padding:18px 0 24px;font:400 12px/1.6 var(--heading);letter-spacing:.04em;color:#a4bcb3}
+.hero .eyebrow{max-width:580px;letter-spacing:.12em}
+.hero .eyebrow:before{flex:none}
+@media(prefers-reduced-motion:reduce){.course-banner{transition:none}.course-card:hover .course-banner{transform:none}}
