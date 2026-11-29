@@ -71,3 +71,15 @@ test("every course banner exists and is a standalone local SVG",async()=>{
  }
  assert.equal(seen.size,40);
 });
+
+test("Neutron greets the current user and keeps names out of its HTML",async()=>{
+ const {greeting,mascotMarkup}=await import("../js/mascot.js");
+ assert.equal(greeting(null),"¡Hola futur@ inge!");
+ assert.equal(greeting({user_metadata:{display_name:" Karla "}}),"¡Hola @Karla, futur@ inge!");
+ assert.equal(greeting({user_metadata:{display_name:""}}),"¡Hola futur@ inge!");
+ const html=mascotMarkup();
+ for(const state of ["hello","study","celebrate","think","focus","guide"])assert(html.includes('data-neutron-pose="'+state+'"'));
+ assert(html.includes('aria-live="polite"'));assert(html.includes('Pausar mascota'));
+ const app=await readFile(new URL("../js/mascot.js",import.meta.url),"utf8");
+ assert(app.includes("message.textContent=value"));assert(!app.includes("message.innerHTML"));
+});

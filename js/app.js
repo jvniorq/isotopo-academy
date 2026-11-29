@@ -1,6 +1,7 @@
+import {mountMascot,unmountMascot} from "./mascot.js?v=1.1.0";
 import {courses,areas,routes,areaFor,costLabel,filterCourses} from "./catalog.js?v=1.0.5";
 import {icon,fieldArt} from "./graphics.js?v=1.0.5";
-import {esc,card,courseBanner,empty,pageTop,home,specialtiesPage,routesPage,readingPage} from "./ui.js?v=1.0.11";
+import {esc,card,courseBanner,empty,pageTop,home,specialtiesPage,routesPage,readingPage} from "./ui.js?v=1.1.0";
 import {readStorage,writeStorage,startAnimations,stopAnimations,scrollTop,initMotion} from "./animations.js?v=1.0.6";
 import * as auth from "./auth.js?v=1.0.10";
 import {config} from "./config.js?v=1.0.10";
@@ -74,7 +75,7 @@ async function render(){
  if(previousRoute==="/cursos"){lastCatalog=location.hash.startsWith("#/cursos")?location.hash:lastCatalog;catalogScroll=window.scrollY;}
  const path=(location.hash.replace(/^#/,"")||"/").split("?")[0],parts=path.split("/"),from=previousRoute;
  previousRoute=path;
- stopAnimations();closeMenu();
+ unmountMascot();stopAnimations();closeMenu();
  let title="Conocimiento que transforma";
  if(path==="/"){main.innerHTML=home(saved);}
  else if(path==="/cursos"){title="Explorar cursos";main.innerHTML=catalogPage();updateCatalog();lastCatalog=location.hash;}
@@ -94,6 +95,7 @@ async function render(){
  main.focus({preventScroll:true});
  scrollTop(path==="/cursos"&&from.startsWith("/curso/")?catalogScroll:0);
  startAnimations();
+ if(path==="/")mountMascot(auth.getUser());
 }
 async function loadResources(id,token){
  try{
