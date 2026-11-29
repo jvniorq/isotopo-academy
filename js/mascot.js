@@ -44,10 +44,10 @@ export function mascotMarkup(){
  </g>
  <g class="n-arm-left"><path d="M159 244C138 245 122 232 117 219C110 207 101 215 106 231C112 260 133 276 157 272Z" fill="url(#n-fin)" stroke="#205b68" stroke-width="3"/><path d="M111 219Q121 250 150 253" fill="none" stroke="#b6fbd1" stroke-width="3" stroke-linecap="round"/></g>
  <g class="n-arm-right"><path d="M340 224C363 217 371 192 377 177C386 160 396 165 395 181C393 214 370 245 347 250Z" fill="url(#n-fin)" stroke="#205b68" stroke-width="3"/><path d="M351 227Q382 205 387 177" fill="none" stroke="#c5ffda" stroke-width="4" stroke-linecap="round"/></g>
- <ellipse cx="250" cy="223" rx="110" ry="120" fill="#5ee3b0" opacity=".12" filter="url(#n-glow)"/>
+ <circle cx="250" cy="226" r="116" fill="#5ee3b0" opacity=".12" filter="url(#n-glow)"/>
  <g class="n-core" filter="url(#n-shadow)">
- <ellipse cx="250" cy="226" rx="104" ry="115" fill="url(#n-body)" stroke="#153f4d" stroke-width="5"/>
- <ellipse cx="250" cy="224" rx="99" ry="109" fill="none" stroke="url(#n-edge)" stroke-width="5"/>
+ <circle cx="250" cy="226" r="110" fill="url(#n-body)" stroke="#153f4d" stroke-width="5"/>
+ <circle cx="250" cy="226" r="104" fill="none" stroke="url(#n-edge)" stroke-width="5"/>
  <path d="M163 209C162 160 204 123 249 122Q283 121 311 142" fill="none" stroke="#d6ffd8" stroke-width="5" stroke-linecap="round" opacity=".7"/>
  <path d="M163 252Q177 315 241 330Q285 339 319 305" fill="none" stroke="#80eacb" stroke-width="3" opacity=".5"/>
  <ellipse cx="269" cy="142" rx="23" ry="9" transform="rotate(21 269 142)" fill="#edffe4" opacity=".85"/>
@@ -148,7 +148,7 @@ export function mountMascot(user=null){
     gs.to(root.querySelector(".n-arm-right"),{rotation:-27,svgOrigin:"344 233",duration:.21,delay:.65,repeat:5,yoyo:true,ease:"sine.inOut",overwrite:"auto"});
    }
    if(running()&&id==="celebrate"){
-    gs.fromTo(root.querySelector(".n-core"),{scaleX:1.04,scaleY:.96},{scaleX:1,scaleY:1,duration:.8,ease:"elastic.out(1,.35)",svgOrigin:"250 226",overwrite:true});
+    gs.fromTo(root.querySelector(".n-core"),{scale:1.04},{scale:1,duration:.8,ease:"elastic.out(1,.35)",svgOrigin:"250 226",overwrite:true});
    }
   }
  }

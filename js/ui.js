@@ -1,4 +1,4 @@
-import {mascotMarkup} from "./mascot.js?v=1.1.0";
+import {mascotMarkup} from "./mascot.js?v=1.1.2";
 import {icon,fieldArt} from "./graphics.js?v=1.0.1";
 import {courses,areas,areaFor,costLabel,routes} from "./catalog.js?v=1.0.1";
 export const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
