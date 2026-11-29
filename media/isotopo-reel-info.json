@@ -4,8 +4,8 @@
   "duration": 60,
   "fps": 30,
   "codec": "h264",
-  "bytes": 9036814,
-  "recordedSeconds": 60.006,
+  "bytes": 8919226,
+  "recordedSeconds": 60.01,
   "audio": "Silent AAC track; no narration or music",
-  "created": "2026-11-29T19:07:46.604Z"
+  "created": "2026-11-29T19:12:30.074Z"
 }
