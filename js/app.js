@@ -2,8 +2,8 @@ import {courses,areas,routes,areaFor,costLabel,filterCourses} from "./catalog.js
 import {icon,fieldArt} from "./graphics.js?v=1.0.5";
 import {esc,card,empty,pageTop,home,specialtiesPage,routesPage,readingPage} from "./ui.js?v=1.0.5";
 import {readStorage,writeStorage,startAnimations,stopAnimations,scrollTop,initMotion} from "./animations.js?v=1.0.6";
-import * as auth from "./auth.js?v=1.0.7";
-import {config} from "./config.js?v=1.0.7";
+import * as auth from "./auth.js?v=1.0.8";
+import {config} from "./config.js?v=1.0.8";
 
 const main=document.querySelector("#main");
 const knownIds=new Set(courses.map(c=>c.id));

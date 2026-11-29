@@ -1,9 +1,10 @@
 # Activar cuentas reales sin instalar nada
 
-La web pública funciona desde GitHub Pages. El catálogo, filtros, rutas y favoritos locales están activos. La base Supabase y el SMTP de Brevo están configurados. El registro está temporalmente deshabilitado tras detectar un rechazo de autenticación SMTP durante la prueba real.
+La web pública funciona desde GitHub Pages. El catálogo, filtros, rutas y favoritos locales están activos. La base Supabase y el SMTP de Brevo están configurados. El registro se habilita para repetir la prueba integral tras verificar la nueva clave SMTP activa.
 
-## Estado verificado — 23 de noviembre de 2026
+## Estado de configuración — 29 de noviembre de 2026
 
+- Supabase fue reanudado en el plan gratuito el 28 de noviembre; el panel SMTP volvió a estar disponible.
 - Proyecto `isotopo-academy`, referencia `vbclpnsiotynzghgygxz`, región São Paulo, plan Free.
 - Esquema aplicado: `courses`, `learning` y `course_resources`, con Row Level Security.
 - Carga inicial: 40 cursos y 40 guías editoriales.
@@ -12,16 +13,16 @@ La web pública funciona desde GitHub Pages. El catálogo, filtros, rutas y favo
 - Site URL: https://jvniorq.github.io/isotopo-academy/
 - Redirecciones permitidas: esa misma URL y https://jvniorq.github.io/isotopo-academy/?recovery=1
 - Email/Password habilitado en Supabase, confirmación de correo activada y longitud mínima de contraseña: 12 caracteres.
-- Remitente verificado en Brevo: **Isótopo Academy**, correo autorizado por el propietario: oswer9905@gmail.com. La cuenta dispone de 300 envíos diarios. Identidad y teléfono verificados; el propietario creó la clave SMTP y la guardó directamente en Supabase. El panel confirma SMTP activado y contraseña almacenada. La prueba de registro devolvió el error SMTP 535: autenticación fallida. No se ha comprobado la entrega.
+- Remitente verificado en Brevo: **Isótopo Academy**, correo autorizado por el propietario: oswer9905@gmail.com. La cuenta dispone de 300 envíos diarios. Identidad y teléfono verificados; el propietario creó la clave SMTP y la guardó directamente en Supabase. El panel confirma SMTP activado y contraseña almacenada. La prueba inicial devolvió SMTP 535. El 28 de noviembre se verificó en Brevo la clave `isotopo-academy` con estado Activa y vencimiento el 28/11/2027; Supabase conservó la configuración guardada tras recargar. La entrega real aún no se ha comprobado.
 - Contacto de privacidad publicado con autorización: oswer9905@gmail.com.
 - URL y clave publicable guardadas en [config.js](../js/config.js). No son secretos.
 - Plantillas de confirmación y recuperación aplicadas en Supabase y revisadas en su previsualización.
 - Brevo: seguimiento anónimo seleccionado y consentimiento por contacto activado; no se rastrean contactos cuyo consentimiento es desconocido. Revisar también los enlaces del mensaje recibido.
-- `accountsEnabled: false` mantiene los formularios en mantenimiento hasta corregir el correo. Si falla la entrega o el acceso, volver a `false` hasta corregirlo. Esta bandera controla la interfaz; la protección real de los datos corresponde a Auth, los permisos SQL y RLS.
+- `accountsEnabled: true` habilita los formularios para la prueba integral. Si falla la entrega o el acceso, volver a `false` hasta corregirlo. Esta bandera controla la interfaz; la protección real de los datos corresponde a Auth, los permisos SQL y RLS.
 
 ## Validación pendiente
 
-1. Corregir la credencial SMTP de Brevo, comprobar que la clave figure activa en su panel y guardarla directamente en Supabase. Habilitar la prueba con `accountsEnabled: true`, crear una cuenta desde la web y comprobar que Brevo entrega el mensaje de confirmación. El propietario establece su contraseña directamente en el navegador y no la comparte en el chat.
+1. Crear una cuenta desde la web y comprobar que Brevo entrega el mensaje de confirmación. El propietario establece su contraseña directamente en el navegador y no la comparte en el chat.
 2. Abrir el enlace en el mismo navegador donde se inició el registro (PKCE), comprobar el acceso y el cierre de sesión.
 3. Probar favoritos y progreso sincronizados, y las guías reservadas para usuarios autenticados.
 4. Probar recuperación y cambio de contraseña, también en el navegador que inició la solicitud.
