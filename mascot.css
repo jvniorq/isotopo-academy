@@ -32,3 +32,7 @@
 .neutron-still *{transition:none!important}
 @media(min-width:701px) and (max-width:1050px){.neutron-controls button{min-width:47px;padding:6px}.neutron-message{font-size:14px;max-width:290px}.hero-visual.neutron-host{min-height:520px}}
 @media(max-width:700px){.hero-visual.neutron-host{height:auto;min-height:0;margin:45px 0 15px;width:100%}.neutron{max-width:430px}.neutron-message{margin-top:18px;max-width:290px;font-size:15px;min-height:56px}.neutron-hint{font-size:10px;margin-top:-2px}.neutron-controls{gap:4px}.neutron-controls button{min-width:46px;padding:7px 5px;font-size:8px}.neutron-controls button>span:first-child{font-size:17px}.neutron-heading{font-size:9px}.neutron-pause{min-height:44px;margin-top:6px}}
+
+/* Accessories replace the matching resting limbs in each pose. */
+.n-arm-left,.n-arm-right{transition:opacity .25s ease}
+.neutron[data-pose="study"] .n-arm-left,.neutron[data-pose="study"] .n-arm-right,.neutron[data-pose="think"] .n-arm-left{opacity:0}
