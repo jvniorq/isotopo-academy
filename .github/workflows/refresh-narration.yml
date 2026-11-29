@@ -1,0 +1,49 @@
+name: Refresh desktop narration
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'production/**'
+      - '.github/workflows/refresh-narration.yml'
+permissions:
+  contents: write
+concurrency:
+  group: presentation-desktop
+  cancel-in-progress: false
+jobs:
+  remix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare cloud audio tools
+        run: |
+          pip install edge-tts librosa==0.11.0 soundfile numpy scipy
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Generate conversational male narration
+        run: python production/narration.py
+      - name: Remix and verify unchanged picture
+        run: node production/remix.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isotopo-male-narration
+          path: |
+            media/isotopo-desktop*
+            production/raw/*.mp3
+            production/raw/*.json
+          retention-days: 30
+      - name: Publish revised voice
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media/isotopo-desktop* presentation/desktop/index.html
+          git commit -m "Publish conversational male narration for desktop film"
+          git pull --rebase origin main
+          git push origin HEAD:main
