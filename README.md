@@ -20,7 +20,7 @@ Plataforma en español para explorar 40 cursos relacionados con ingeniería nucl
 
 El proyecto Supabase ya está creado y contiene 40 cursos y 40 guías de estudio. Las políticas de acceso se probaron en la base real: cada usuario accede solo a su aprendizaje y los visitantes no pueden leer las guías mediante la API. Las URLs de confirmación y recuperación están configuradas y la contraseña exige al menos 12 caracteres.
 
-El SMTP de Brevo está configurado, las plantillas de correo están aplicadas y el contacto de privacidad está publicado. El registro está **habilitado para la prueba integral**. Tras el rechazo SMTP inicial, el 28 de noviembre se verificó una clave activa en Brevo y la configuración guardada en Supabase. Falta comprobar la entrega real del correo y completar las pruebas de cuenta. Consulta [Activar cuentas](docs/ACTIVAR-CUENTAS.md).
+El 29 de noviembre de 2026 se desactivó y verificó `Confirm email` en Supabase a petición del propietario. El registro con nombre, correo y contraseña permite obtener una sesión directamente, sin envío de confirmación. Falta la prueba integral con una cuenta del propietario. La recuperación de contraseña continúa dependiendo de SMTP y su entrega no está verificada. Consulta [Activar cuentas](docs/ACTIVAR-CUENTAS.md).
 
 Los cursos originales pertenecen a sus instituciones. Isótopo organiza metadatos y guías editoriales; no vende acceso, no reproduce cursos completos ni emite certificados.
 

@@ -1,6 +1,6 @@
 # Activar cuentas reales sin instalar nada
 
-La web pública funciona desde GitHub Pages. El catálogo, filtros, rutas y favoritos locales están activos. La base Supabase y el SMTP de Brevo están configurados. El registro se habilita para repetir la prueba integral tras verificar la nueva clave SMTP activa.
+La web pública funciona desde GitHub Pages. El catálogo, filtros, rutas y favoritos locales están activos. La base Supabase y el SMTP de Brevo están configurados. El registro no requiere confirmación de correo: el propietario solicitó acceso inmediato y autorizó desactivar ese ajuste el 29 de noviembre de 2026.
 
 ## Estado de configuración — 29 de noviembre de 2026
 
@@ -12,21 +12,21 @@ La web pública funciona desde GitHub Pages. El catálogo, filtros, rutas y favo
 - Las dos identidades sintéticas usadas en las pruebas SQL y sus filas se descartaron mediante ROLLBACK. No se crearon cuentas reales de estudiantes para estas pruebas.
 - Site URL: https://jvniorq.github.io/isotopo-academy/
 - Redirecciones permitidas: esa misma URL y https://jvniorq.github.io/isotopo-academy/?recovery=1
-- Email/Password habilitado en Supabase, confirmación de correo activada y longitud mínima de contraseña: 12 caracteres.
+- Email/Password habilitado en Supabase, confirmación de correo desactivada (guardada y comprobada tras recargar el panel) y longitud mínima de contraseña: 12 caracteres.
 - Remitente verificado en Brevo: **Isótopo Academy**, correo autorizado por el propietario: oswer9905@gmail.com. La cuenta dispone de 300 envíos diarios. Identidad y teléfono verificados; el propietario creó la clave SMTP y la guardó directamente en Supabase. El panel confirma SMTP activado y contraseña almacenada. La prueba inicial devolvió SMTP 535. El 28 de noviembre se verificó en Brevo la clave `isotopo-academy` con estado Activa y vencimiento el 28/11/2027; Supabase conservó la configuración guardada tras recargar. La entrega real aún no se ha comprobado.
 - Contacto de privacidad publicado con autorización: oswer9905@gmail.com.
 - URL y clave publicable guardadas en [config.js](../js/config.js). No son secretos.
 - Plantillas de confirmación y recuperación aplicadas en Supabase y revisadas en su previsualización.
 - Brevo: seguimiento anónimo seleccionado y consentimiento por contacto activado; no se rastrean contactos cuyo consentimiento es desconocido. Revisar también los enlaces del mensaje recibido.
-- `accountsEnabled: true` habilita los formularios para la prueba integral. Si falla la entrega o el acceso, volver a `false` hasta corregirlo. Esta bandera controla la interfaz; la protección real de los datos corresponde a Auth, los permisos SQL y RLS.
+- `accountsEnabled: true` habilita los formularios para la prueba integral. El registro ya no depende de la entrega de correo; la recuperación de contraseña sí. Esta bandera controla la interfaz; la protección real de los datos corresponde a Auth, los permisos SQL y RLS.
 
 ## Validación pendiente
 
-1. Crear una cuenta desde la web y comprobar que Brevo entrega el mensaje de confirmación. El propietario establece su contraseña directamente en el navegador y no la comparte en el chat.
-2. Abrir el enlace en el mismo navegador donde se inició el registro (PKCE), comprobar el acceso y el cierre de sesión.
+1. Crear una cuenta desde la web y comprobar el acceso inmediato sin correo de confirmación. El propietario establece su contraseña directamente en el navegador y no la comparte en el chat.
+2. Comprobar el cierre de sesión y un nuevo inicio con correo y contraseña.
 3. Probar favoritos y progreso sincronizados, y las guías reservadas para usuarios autenticados.
 4. Probar recuperación y cambio de contraseña, también en el navegador que inició la solicitud.
-5. Si falla el correo o el acceso, volver a `accountsEnabled: false` hasta corregirlo. Al modificar módulos de cuentas, actualizar las versiones de importación para evitar la caché de GitHub Pages.
+5. Si falla el acceso, investigar el error; un fallo de correo de recuperación no debe impedir el registro directo. Al modificar módulos de cuentas, actualizar las versiones de importación para evitar la caché de GitHub Pages.
 
 ## Configuración de correo
 

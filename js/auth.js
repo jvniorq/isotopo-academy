@@ -29,7 +29,7 @@ export async function initAuth(){
 }
 export async function signIn(email,password){
  const {error}=await (await client()).auth.signInWithPassword({email,password});
- if(error)throw accountError(error,"No se pudo iniciar sesión. Revisa tus datos y confirma tu correo.");
+ if(error)throw accountError(error,"No se pudo iniciar sesión. Revisa tu correo y tu contraseña.");
 }
 export async function signUp(name,email,password){
  const {data,error}=await (await client()).auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:config.siteUrl}});

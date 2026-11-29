@@ -4,6 +4,6 @@ export const config = Object.freeze({
  supabasePublishableKey: "sb_publishable_e2CkaMunf8-p5PvfA0P1Rw_tMHnugoV",
  siteUrl: "https://jvniorq.github.io/isotopo-academy/",
  privacyContact: "oswer9905@gmail.com",
- // Brevo SMTP key verified active; end-to-end email and account validation is pending.
+ // Email confirmation disabled in Supabase; registration no longer requires SMTP.
  accountsEnabled: true
 });
