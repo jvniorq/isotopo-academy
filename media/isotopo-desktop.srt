@@ -1,0 +1,35 @@
+1
+00:00:00,550 --> 00:00:07,534
+Bienvenido a Isótopo. Un espacio de cursos para estudiantes de ingeniería nuclear, donde cada descubrimiento abre nuevas posibilidades.
+
+2
+00:00:08,550 --> 00:00:15,530
+Conoce a Iso, tu compañero de aprendizaje. Saluda, estudia y celebra contigo mientras exploras la plataforma.
+
+3
+00:00:16,550 --> 00:00:23,532
+Explora cuarenta cursos: desde física nuclear y metrología hasta imagenología, protección radiológica y aplicaciones de la energía nuclear.
+
+4
+00:00:24,550 --> 00:00:31,529
+Encuentra lo que necesitas. Busca por tema y combina filtros de costo, nivel e idioma para elegir tu siguiente paso.
+
+5
+00:00:32,550 --> 00:00:39,532
+Consulta el contenido, los requisitos y la institución de cada curso. Compara opciones gratuitas y de pago con información clara.
+
+6
+00:00:40,550 --> 00:00:47,533
+Descubre siete áreas de conocimiento. Conecta los fundamentos con la investigación, la medicina y las aplicaciones de la ingeniería nuclear.
+
+7
+00:00:48,550 --> 00:00:55,528
+Sigue rutas sugeridas y guarda los cursos que te interesan. Organiza tus próximos pasos y vuelve a ellos cuando quieras.
+
+8
+00:00:56,550 --> 00:01:03,390
+Crea tu cuenta para acceder a las guías y sincronizar tu aprendizaje. Un registro sencillo para seguir descubriendo.
+
+9
+00:01:04,550 --> 00:01:11,532
+Isótopo. Tu próximo descubrimiento comienza aquí. Visita nuestra web y encuentra tu próxima oportunidad para aprender.
