@@ -1,0 +1,52 @@
+{
+  "voice": "es-MX-JorgeNeural",
+  "rate": "-2%",
+  "timeCompression": false,
+  "chapters": [
+    {
+      "start": 0.45,
+      "end": 6.930000000000001,
+      "text": "Bienvenido a Isótopo. Aquí empieza tu próxima aventura en la ingeniería nuclear."
+    },
+    {
+      "start": 8.45,
+      "end": 15.626009070294785,
+      "text": "Este es Iso. Tu compañero para explorar, estudiar y celebrar cada nuevo descubrimiento."
+    },
+    {
+      "start": 16.45,
+      "end": 21.394013605442176,
+      "text": "Descubre cuarenta cursos. ¿Cuál te gustaría explorar?"
+    },
+    {
+      "start": 24.45,
+      "end": 30.906009070294786,
+      "text": "Encuentra lo que te interesa. Filtra por tema, costo, nivel o idioma."
+    },
+    {
+      "start": 32.45,
+      "end": 38.47401360544218,
+      "text": "Consulta los temas y requisitos. Encuentra cursos gratuitos y de pago."
+    },
+    {
+      "start": 40.45,
+      "end": 45.15401360544218,
+      "text": "Explora siete áreas y conecta lo que aprendes con lo que te apasiona."
+    },
+    {
+      "start": 48.45,
+      "end": 54.64201814058957,
+      "text": "Guarda tus cursos favoritos y sigue una ruta. Avanza a tu propio ritmo."
+    },
+    {
+      "start": 56.45,
+      "end": 62.11401360544218,
+      "text": "Crea tu cuenta. Accede a las guías y lleva contigo tu aprendizaje."
+    },
+    {
+      "start": 64.45,
+      "end": 70.64201814058957,
+      "text": "Tu próximo descubrimiento empieza en Isótopo. Entra y sigue tu curiosidad."
+    }
+  ]
+}

@@ -3,9 +3,13 @@
   "height": 1080,
   "fps": "30/1",
   "duration": 72,
-  "bytes": 8071254,
-  "audio": "Original 75 BPM lo-fi + es-PE-CamilaNeural Spanish narration",
+  "bytes": 8102297,
+  "audio": "Original 75 BPM lo-fi + male es-MX-JorgeNeural Spanish narration",
   "source": "Real desktop website captures; deterministic canvas motion at 30 fps",
   "chapters": 9,
-  "created": "2026-11-29T19:19:32.708Z"
+  "created": "2026-11-30T00:23:57.755Z",
+  "voiceRate": "-2%",
+  "timeCompression": false,
+  "pictureUnchanged": true,
+  "pictureSha256": "a88a259352d22288d40a37fadd9a2923df36f7de92309c7d4e11b44718caf346"
 }
