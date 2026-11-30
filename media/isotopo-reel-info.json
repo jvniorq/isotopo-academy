@@ -1,11 +1,11 @@
 {
   "width": 1080,
   "height": 1920,
-  "duration": 60,
-  "fps": 30,
-  "codec": "h264",
-  "bytes": 9065125,
-  "recordedSeconds": 60.002,
-  "audio": "Silent AAC track; no narration or music",
-  "created": "2026-11-29T19:16:12.277Z"
+  "fps": "30/1",
+  "duration": 72,
+  "bytes": 7676874,
+  "audio": "Original 75 BPM lo-fi + es-MX-JorgeNeural Spanish narration",
+  "source": "Real mobile website captures; deterministic canvas motion at 30 fps",
+  "chapters": 9,
+  "created": "2026-11-30T00:34:00.009Z"
 }

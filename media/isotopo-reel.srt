@@ -1,0 +1,35 @@
+1
+00:00:00,450 --> 00:00:06,930
+Bienvenido a Isótopo. Aquí empieza tu próxima aventura en la ingeniería nuclear.
+
+2
+00:00:08,450 --> 00:00:15,626
+Este es Iso. Tu compañero para explorar, estudiar y celebrar cada nuevo descubrimiento.
+
+3
+00:00:16,450 --> 00:00:21,394
+Descubre cuarenta cursos. ¿Cuál te gustaría explorar?
+
+4
+00:00:24,450 --> 00:00:30,906
+Encuentra lo que te interesa. Filtra por tema, costo, nivel o idioma.
+
+5
+00:00:32,450 --> 00:00:38,474
+Consulta los temas y requisitos. Encuentra cursos gratuitos y de pago.
+
+6
+00:00:40,450 --> 00:00:45,154
+Explora siete áreas y conecta lo que aprendes con lo que te apasiona.
+
+7
+00:00:48,450 --> 00:00:54,642
+Guarda tus cursos favoritos y sigue una ruta. Avanza a tu propio ritmo.
+
+8
+00:00:56,450 --> 00:01:02,114
+Crea tu cuenta. Accede a las guías y lleva contigo tu aprendizaje.
+
+9
+00:01:04,450 --> 00:01:10,642
+Tu próximo descubrimiento empieza en Isótopo. Entra y sigue tu curiosidad.
