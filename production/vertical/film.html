@@ -1,0 +1,75 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap"><style>*{margin:0}body{background:#0b2029}canvas{display:block;width:1080px;height:1920px}</style></head><body><canvas width="1080" height="1920"></canvas><script type="module">
+const c=document.querySelector('canvas'),ctx=c.getContext('2d',{alpha:false});
+const scenes=await(await fetch('scenes.json')).json();
+const names=['home','iso','iso2','catalog','search','search2','detail','detail2','specialties','routes','saved','signup'],imgs={};
+await Promise.all(names.map(async n=>{const im=new Image();im.src='raw/'+n+'.png';await im.decode();imgs[n]=im;}));
+await document.fonts.load('500 64px "General Sans"');await document.fonts.ready;
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-clamp(x),3);
+let isoFrame=null;
+const titles=[['El conocimiento','transforma la energía.'],['Conoce a Iso.','Tu compañero.'],['40 cursos.','Un universo por explorar.'],['Encuentra','tu siguiente paso.'],['Elige con','más contexto.'],['Conecta','disciplinas.'],['Construye','tu propia ruta.'],['Tu cuenta.','Tu espacio.'],['Tu próximo descubrimiento','comienza aquí.']];
+function text(s,x,y,size=30,color='#f6f8f5',weight=500){ctx.font=weight+' '+size+'px "General Sans",sans-serif';ctx.fillStyle=color;ctx.fillText(s,x,y);}
+function rr(x,y,w,h,r=24){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+function wrap(s,x,y,width,size=30){let line='';for(const word of s.split(' ')){ctx.font='400 '+size+'px "General Sans"';if(ctx.measureText(line+word).width>width){text(line.trim(),x,y,size,'#d8e9df',400);line='';y+=43;}line+=word+' ';}text(line.trim(),x,y,size,'#d8e9df',400);}
+function orbit(x,y,r,t,alpha){
+ ctx.save();ctx.translate(x,y);ctx.globalAlpha=alpha;
+ for(let k=0;k<3;k++){ctx.save();ctx.rotate(k*Math.PI/3+t*.08);ctx.strokeStyle='#afe4ca';ctx.lineWidth=1.7;ctx.beginPath();ctx.ellipse(0,0,r,r*.34,0,0,Math.PI*2);ctx.stroke();const a=t*.65+k*2;ctx.fillStyle='#dcffea';ctx.shadowColor='#afe4ca';ctx.shadowBlur=20;ctx.beginPath();ctx.arc(Math.cos(a)*r,Math.sin(a)*r*.34,5,0,7);ctx.fill();ctx.restore();}
+ ctx.restore();
+}
+function bg(t){
+ ctx.fillStyle='#0b2029';ctx.fillRect(0,0,1080,1920);
+ const g=ctx.createRadialGradient(880,560,0,880,560,1300);g.addColorStop(0,'#25564b');g.addColorStop(1,'#0b2029');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920);
+ ctx.strokeStyle='#afe4ca0b';ctx.lineWidth=1;
+ for(let x=40;x<1080;x+=72){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,1920);ctx.stroke();}
+ orbit(960,670,450,t,.16);
+ for(let i=0;i<28;i++){ctx.fillStyle='#afe4ca30';ctx.beginPath();ctx.arc((i*163.4)%1080,((i*287.6-t*9)+19200)%1920,1+i%2,0,7);ctx.fill();}
+}
+function screen(im,x,y,w,h,rotation=0){
+ ctx.save();ctx.translate(x+w/2,y+h/2);ctx.rotate(rotation);
+ ctx.shadowColor='#0007';ctx.shadowBlur=42;ctx.shadowOffsetY=24;ctx.fillStyle='#17373d';rr(-w/2,-h/2-30,w,h+30,30);ctx.fill();ctx.shadowColor='transparent';
+ ctx.save();rr(-w/2,-h/2,w,h,24);ctx.clip();ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();
+ ctx.strokeStyle='#afe4ca66';ctx.lineWidth=1.2;rr(-w/2,-h/2-30,w,h+30,30);ctx.stroke();
+ text('isotopo-academy.pages.dev',-w/2+22,-h/2-10,14,'#b6d4c4',400);ctx.restore();
+}
+function scene(n,u,t,old=false){
+ const s=scenes[n];text('isótopo.',86,122,39,'#afe4ca',600);
+ text(String(n+1).padStart(2,'0')+' / 09',858,119,21,'#b8d1c5',400);
+ if(n===8){
+  orbit(540,625,220,t,1);ctx.textAlign='center';
+  text('isótopo.',540,960,116);text('Tu próximo descubrimiento',540,1060,42,'#afe4ca',400);text('comienza aquí.',540,1118,42,'#afe4ca',400);
+  text('isotopo-academy.pages.dev',540,1285,30,'#e5f0e8',400);text('Diseñado por Karla Aramburú',540,1430,25,'#b6d4c4',400);ctx.textAlign='left';return;
+ }
+ const intro=ease((u-.14)/.8);
+ ctx.save();ctx.beginPath();ctx.rect(80,170,920,210);ctx.clip();
+ titles[n].forEach((line,i)=>{const p=ease((u-.12-i*.13)/.72);ctx.globalAlpha=p;text(line,86,244+i*79+(1-p)*70,line.length>22?55:65,i===1?'#afe4ca':'#f6f8f5',500);});ctx.restore();
+ let name=s.asset,cut=n===3?3.2:4;
+ if(n===3&&u>=cut)name='search2';if(n===4&&u>=cut)name='detail2';if(n===6&&u>=cut)name='saved';
+ let im=n===1&&!old&&isoFrame?isoFrame:imgs[n===1?'iso2':name];
+ let x=102,y=430,w=876,h=1265.333,rot=0;
+ if(n===0){const p=ease(u/2.4);w=840+36*p;h=w*780/540;x=(1080-w)/2;y+=45*(1-p);rot=-.018*(1-p);}
+ else if(n===2){y+=65*(1-intro);}
+ else if(n===5){x+=50*(1-intro);}
+ ctx.globalAlpha=intro;
+ if([3,4,6].includes(n)&&u>cut&&u<cut+.7){screen(imgs[s.asset],x,y,w,h);ctx.globalAlpha=intro*ease((u-cut)/.7);screen(im,x,y,w,h);}
+ else screen(im,x,y,w,h,rot);
+ ctx.globalAlpha=1;
+ ctx.fillStyle='#0b2029e8';rr(86,1722,900,112,24);ctx.fill();wrap(s.caption,110,1766,850,29);
+}
+window.renderFrame=async function(frame){
+ const t=frame/30,n=Math.min(8,Math.floor(frame/240)),u=(frame%240)/30;
+ if(n===1){isoFrame=new Image();isoFrame.src='raw/iso-'+String(frame-240+1).padStart(3,'0')+'.jpg';await isoFrame.decode();}
+ bg(t);
+ if(n>0&&u<.8){
+  const p=ease(u/.8);
+  ctx.save();ctx.globalAlpha=1-p*.55;scene(n-1,7.9,t,true);ctx.restore();
+  ctx.save();
+  if(n===1||n===8){ctx.beginPath();ctx.arc(540,960,1200*p,0,Math.PI*2);ctx.clip();}
+  else if(n===3||n===6){ctx.translate((n===3?1:-1)*1080*(1-p),0);}
+  else if(n===5){ctx.beginPath();ctx.rect(540-540*p,0,1080*p,1920);ctx.clip();}
+  else {ctx.beginPath();ctx.moveTo(0,1920*(1-p));ctx.lineTo(1080,1920*(1-p)-180);ctx.lineTo(1080,1920);ctx.lineTo(0,1920);ctx.clip();}
+  bg(t);scene(n,u,t);ctx.restore();
+ }else scene(n,u,t);
+ ctx.fillStyle='#43685e';ctx.fillRect(86,1860,900,3);ctx.fillStyle='#afe4ca';ctx.fillRect(86,1860,900*t/72,3);
+ if(t<.35||t>71.4){const alpha=t<.35?1-t/.35:(t-71.4)/.6;ctx.fillStyle='rgba(11,32,41,'+alpha+')';ctx.fillRect(0,0,1080,1920);}
+};
+await window.renderFrame(90);window.ready=true;
+</script></body></html>

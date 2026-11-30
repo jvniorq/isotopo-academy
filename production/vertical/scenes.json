@@ -1,0 +1,97 @@
+[
+  {
+    "title": [
+      "El conocimiento",
+      "transforma",
+      "la energía."
+    ],
+    "tag": "INGENIERÍA NUCLEAR · B25",
+    "caption": "Un espacio para tu próximo descubrimiento.",
+    "text": "Bienvenido a Isótopo. Un espacio de cursos para estudiantes de ingeniería nuclear, donde cada descubrimiento abre nuevas posibilidades.",
+    "asset": "home"
+  },
+  {
+    "title": [
+      "Conoce",
+      "a Iso."
+    ],
+    "tag": "TU COMPAÑERO DE APRENDIZAJE",
+    "caption": "Curiosidad, movimiento y una bienvenida para ti.",
+    "text": "Conoce a Iso, tu compañero de aprendizaje. Saluda, estudia y celebra contigo mientras exploras la plataforma.",
+    "asset": "iso"
+  },
+  {
+    "title": [
+      "40 cursos.",
+      "Un universo",
+      "por explorar."
+    ],
+    "tag": "EXPLORA EL CATÁLOGO",
+    "caption": "Fundamentos, aplicaciones y nuevas especialidades.",
+    "text": "Explora cuarenta cursos: desde física nuclear y metrología hasta imagenología, protección radiológica y aplicaciones de la energía nuclear.",
+    "asset": "catalog"
+  },
+  {
+    "title": [
+      "Encuentra",
+      "tu siguiente",
+      "paso."
+    ],
+    "tag": "BÚSQUEDA Y FILTROS",
+    "caption": "Tema · Costo · Nivel · Idioma",
+    "text": "Encuentra lo que necesitas. Busca por tema y combina filtros de costo, nivel e idioma para elegir tu siguiente paso.",
+    "asset": "search"
+  },
+  {
+    "title": [
+      "Elige con",
+      "más contexto."
+    ],
+    "tag": "CADA CURSO, EN DETALLE",
+    "caption": "Temas, requisitos e institución de origen.",
+    "text": "Consulta el contenido, los requisitos y la institución de cada curso. Compara opciones gratuitas y de pago con información clara.",
+    "asset": "detail"
+  },
+  {
+    "title": [
+      "Conecta",
+      "disciplinas."
+    ],
+    "tag": "SIETE ÁREAS DE CONOCIMIENTO",
+    "caption": "De los fundamentos a las aplicaciones.",
+    "text": "Descubre siete áreas de conocimiento. Conecta los fundamentos con la investigación, la medicina y las aplicaciones de la ingeniería nuclear.",
+    "asset": "specialties"
+  },
+  {
+    "title": [
+      "Construye",
+      "tu propia",
+      "ruta."
+    ],
+    "tag": "RUTAS Y CURSOS GUARDADOS",
+    "caption": "Organiza tus intereses y vuelve a ellos.",
+    "text": "Sigue rutas sugeridas y guarda los cursos que te interesan. Organiza tus próximos pasos y vuelve a ellos cuando quieras.",
+    "asset": "routes"
+  },
+  {
+    "title": [
+      "Tu cuenta.",
+      "Tu espacio."
+    ],
+    "tag": "REGISTRO SENCILLO",
+    "caption": "Accede a las guías y sincroniza tu aprendizaje.",
+    "text": "Crea tu cuenta para acceder a las guías y sincronizar tu aprendizaje. Un registro sencillo para seguir descubriendo.",
+    "asset": "signup"
+  },
+  {
+    "title": [
+      "Tu próximo",
+      "descubrimiento",
+      "comienza aquí."
+    ],
+    "tag": "ISÓTOPO ACADEMY",
+    "caption": "Diseñado por Karla Aramburú",
+    "text": "Isótopo. Tu próximo descubrimiento comienza aquí. Visita nuestra web y encuentra tu próxima oportunidad para aprender.",
+    "asset": "home"
+  }
+]

@@ -1,0 +1,42 @@
+name: Render social vertical film
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'production/vertical/**'
+      - '.github/workflows/vertical-social.yml'
+permissions:
+  contents: write
+concurrency:
+  group: social-vertical-film
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare cloud renderer
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Render vertical scenes and reuse approved audio
+        run: node production/vertical/render.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isotopo-social-vertical
+          path: media/isotopo-reel*
+          retention-days: 30
+      - name: Publish vertical film
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media/isotopo-reel* presentation/index.html
+          git commit -m "Publish vertical social film with male narration and refined transitions"
+          git pull --rebase origin main
+          git push origin HEAD:main
