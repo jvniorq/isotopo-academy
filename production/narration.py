@@ -73,7 +73,7 @@ for i,s in enumerate(scenes):
  if duration>7.35: raise RuntimeError(f"Chapter {i+1} too long: {duration:.2f}s; shorten the line instead of accelerating it.")
  y=y.astype(np.float32); y*=.64/max(np.max(np.abs(y)),.01)
  start=int((i*8+.45)*SR); voice[start:start+len(y)]=y
- timing.append({"start":i*8+.55,"end":i*8+.55+len(y)/SR,"text":s["text"]})
+ timing.append({"start":i*8+.45,"end":i*8+.45+len(y)/SR,"text":s["text"]})
 sf.write(RAW/"narration.wav",voice,SR)
 # Smooth voice ducking; preserve a quiet bed between sentences.
 active=np.convolve((np.abs(voice[::441])>.015).astype(float),np.ones(31)/31,mode="same")
