@@ -1,29 +1,38 @@
 [
   {
-    "text": "Bienvenido a Isótopo. Aquí empieza tu próxima aventura en la ingeniería nuclear."
+    "text": "Bienvenido a Isótopo. Aquí empieza tu próxima aventura en la ingeniería nuclear.",
+    "short": "Bienvenido a Isótopo. Descubre una nueva forma de aprender."
   },
   {
-    "text": "Este es Iso. Tu compañero para explorar, estudiar y celebrar cada nuevo descubrimiento."
+    "text": "Este es Iso. Tu compañero para explorar, estudiar y celebrar cada nuevo descubrimiento.",
+    "short": "Conoce a Iso, tu compañero de aprendizaje."
   },
   {
-    "text": "Cuarenta cursos para descubrir, desde física nuclear hasta imagenología. Elige tu próximo paso."
+    "text": "Descubre cuarenta cursos. ¿Cuál te gustaría explorar?",
+    "short": "Descubre cuarenta cursos. ¿Cuál te gustaría explorar?"
   },
   {
-    "text": "Encuentra lo que te interesa. Filtra por tema, costo, nivel o idioma."
+    "text": "Encuentra lo que te interesa. Filtra por tema, costo, nivel o idioma.",
+    "short": "Busca tu tema y encuentra el curso para ti."
   },
   {
-    "text": "Consulta los temas y requisitos. Encuentra cursos gratuitos y de pago."
+    "text": "Consulta los temas y requisitos. Encuentra cursos gratuitos y de pago.",
+    "short": "Consulta los detalles. Elige entre cursos gratuitos y de pago."
   },
   {
-    "text": "Explora siete áreas y conecta lo que aprendes con lo que te apasiona."
+    "text": "Explora siete áreas y conecta lo que aprendes con lo que te apasiona.",
+    "short": "Explora siete áreas. Encuentra lo que te apasiona."
   },
   {
-    "text": "Guarda tus cursos favoritos y sigue una ruta. Avanza a tu propio ritmo."
+    "text": "Guarda tus cursos favoritos y sigue una ruta. Avanza a tu propio ritmo.",
+    "short": "Guarda tus cursos y avanza a tu propio ritmo."
   },
   {
-    "text": "Crea tu cuenta. Accede a las guías y lleva contigo tu aprendizaje."
+    "text": "Crea tu cuenta. Accede a las guías y lleva contigo tu aprendizaje.",
+    "short": "Crea tu cuenta y accede a las guías."
   },
   {
-    "text": "Tu próximo descubrimiento empieza en Isótopo. Entra y sigue tu curiosidad."
+    "text": "Tu próximo descubrimiento empieza en Isótopo. Entra y sigue tu curiosidad.",
+    "short": "Entra a Isótopo y sigue tu curiosidad."
   }
 ]

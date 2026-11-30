@@ -64,6 +64,13 @@ async def narrate():
     if attempt==2:raise
     await asyncio.sleep(3)
   subprocess.run(["ffmpeg","-y","-loglevel","error","-i",str(p),"-ar",str(SR),"-ac","1",str(RAW/f"voice-{i}.wav")],check=True)
+  wave,sample_rate=sf.read(RAW/f"voice-{i}.wav")
+  if len(wave)/sample_rate>7.35:
+   s["text"]=s["short"]
+   await edge_tts.Communicate(s["text"],"es-MX-JorgeNeural",rate="-2%").save(str(p))
+   subprocess.run(["ffmpeg","-y","-loglevel","error","-i",str(p),"-ar",str(SR),"-ac","1",str(RAW/f"voice-{i}.wav")],check=True)
+  wave,sample_rate=sf.read(RAW/f"voice-{i}.wav")
+  print(f"Chapter {i+1}: {len(wave)/sample_rate:.2f}s",flush=True)
 asyncio.run(narrate())
 voice=np.zeros(N,dtype=np.float32); timing=[]
 for i,s in enumerate(scenes):
