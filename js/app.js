@@ -89,7 +89,7 @@ async function render(){
  else if(["/acceso","/registro","/recuperar","/nueva-clave"].includes(path)){title=path==="/registro"?"Crear cuenta":"Tu cuenta";main.innerHTML=authPage(parts[1]);}
  else if(["/acerca","/privacidad","/fuentes"].includes(path)){title={acerca:"Acerca de Isótopo",privacidad:"Privacidad",fuentes:"Fuentes y metodología"}[parts[1]];main.innerHTML=readingPage(parts[1],config.privacyContact);}
  else main.innerHTML='<div class="container section">'+empty("Un camino por descubrir.","La página que buscas no existe. Podemos volver al catálogo.")+'</div>';
- document.title=title+" — Isótopo";
+ document.title=path==="/"?"Isótopo Academy | Cursos de ingeniería nuclear":title+" — Isótopo Academy";
  document.querySelectorAll("[data-nav]").forEach(el=>{const active=path.includes(el.dataset.nav);el.classList.toggle("active",active);if(active)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");});
  updateAccount();
  main.focus({preventScroll:true});
