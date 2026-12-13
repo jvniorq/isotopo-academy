@@ -5,9 +5,9 @@ import {courses,areas,routes,filterCourses,normalize} from "../js/catalog.js";
 import {fieldArt} from "../js/graphics.js";
 import {home,card,esc} from "../js/ui.js";
 
-test("the catalog preserves 32 source courses and contains exactly 40 unique entries",()=>{
- assert.equal(courses.length,40);
- assert.deepEqual(courses.map(c=>c.id),Array.from({length:40},(_,i)=>i+1));
+test("the catalog preserves 32 source courses and contains exactly 43 unique entries",()=>{
+ assert.equal(courses.length,43);
+ assert.deepEqual(courses.map(c=>c.id),Array.from({length:43},(_,i)=>i+1));
  for(const c of courses){
   assert(areas.some(a=>a.id===c.area));
   assert.equal(new URL(c.url).protocol,"https:");
@@ -26,7 +26,7 @@ test("free content includes optional paid certificates but excludes paid tuition
  const free=filterCourses({cost:"gratis"});
  assert(free.some(c=>c.id===1));
  assert(!free.some(c=>c.id===36));
- assert(!free.some(c=>c.id===35));
+ assert(free.some(c=>c.id===35));
  assert.deepEqual(filterCourses({cost:"pago"}).map(c=>c.id),[36]);
  assert.deepEqual(filterCourses({cost:"certificado-pago"}).map(c=>c.id),[1]);
 });
@@ -38,8 +38,8 @@ test("combined filters and duration exclude unknown values correctly",()=>{
  assert.deepEqual(filterCourses({area:"medicina",cost:"pago"}),[]);
 });
 test("sorts and routes use valid catalog entries",()=>{
- assert.equal(filterCourses({sort:"new"})[0].id,40);
- assert.equal(filterCourses({sort:"duration"})[0].id,24);
+ assert.equal(filterCourses({sort:"new"})[0].id,43);
+ assert.equal(filterCourses({sort:"duration"})[0].id,20);
  for(const r of routes)for(const id of r.courses)assert(courses.some(c=>c.id===id));
  assert.equal(routes.length,7);
 });
@@ -69,7 +69,7 @@ test("every course banner exists and is a standalone local SVG",async()=>{
   assert(card(c).includes('src="./assets/courses/course-'+c.id+'.svg"'));
   seen.add(svg);
  }
- assert.equal(seen.size,40);
+ assert.equal(seen.size,43);
 });
 
 test("Neutron greets the current user and keeps names out of its HTML",async()=>{

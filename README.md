@@ -1,6 +1,6 @@
 # Isótopo · Conocimiento que transforma
 
-Plataforma en español para explorar 40 cursos relacionados con ingeniería nuclear.
+Plataforma en español para explorar 43 cursos relacionados con ingeniería nuclear.
 
 **[Abrir la web](https://isotopo-academy.pages.dev/)**
 
@@ -8,17 +8,17 @@ Plataforma en español para explorar 40 cursos relacionados con ingeniería nucl
 
 - Identidad visual en azul petróleo, verde mineral y blanco; General Sans y Source Sans 3.
 - Ilustraciones científicas vectoriales originales, transiciones con GSAP/ScrollTrigger, desplazamiento Lenis en escritorio y modo de movimiento reducido.
-- 40 cursos, siete especialidades y siete rutas editoriales.
+- 43 cursos, siete especialidades y siete rutas editoriales.
 - Buscador tolerante a acentos y filtros combinables por área, costo, nivel, idioma, duración, certificado, institución, formato y disponibilidad.
 - Filtros compartibles mediante URL, paginación, fichas y enlaces a instituciones.
 - Favoritos en el navegador; interfaz de registro, acceso y recuperación.
 - Autenticación, progreso y favoritos sincronizados mediante Supabase; pruebas integrales de cuenta en curso.
-- SQL con políticas de acceso por usuario y carga inicial de 40 cursos.
+- SQL con políticas de acceso por usuario y carga inicial de 43 cursos.
 - Validación de sintaxis y pruebas del catálogo dentro de GitHub Actions.
 
 ## Estado de las cuentas
 
-El proyecto Supabase ya está creado y contiene 40 cursos y 40 guías de estudio. Las políticas de acceso se probaron en la base real: cada usuario accede solo a su aprendizaje y los visitantes no pueden leer las guías mediante la API. Las URLs de confirmación y recuperación están configuradas y la contraseña exige al menos 12 caracteres.
+El proyecto Supabase ya está creado y contiene 43 cursos y 43 guías de estudio. Las políticas de acceso se probaron en la base real: cada usuario accede solo a su aprendizaje y los visitantes no pueden leer las guías mediante la API. Las URLs de confirmación y recuperación están configuradas y la contraseña exige al menos 12 caracteres.
 
 El 29 de noviembre de 2026 se desactivó y verificó `Confirm email` en Supabase a petición del propietario. El registro con nombre, correo y contraseña permite obtener una sesión directamente, sin envío de confirmación. Falta la prueba integral con una cuenta del propietario. La recuperación de contraseña continúa dependiendo de SMTP y su entrega no está verificada. Consulta [Activar cuentas](docs/ACTIVAR-CUENTAS.md).
 

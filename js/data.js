@@ -497,7 +497,7 @@ export const courses = [
     "provider": "OIEA / IAEA",
     "level": "Intermedio",
     "language": "Español",
-    "url": "https://www.iaea.org/resources/rpop/resources/online-training",
+    "url": "https://www.iaea.org/resources/rpop/resources/online-training-in-radiation-protection",
     "description": "Conoce el enfoque de optimización de dosis en estudios de tomografía computarizada.",
     "topics": [
       "Dosis en TC",
@@ -508,10 +508,10 @@ export const courses = [
     "certificate": "Por verificar",
     "availability": "A tu ritmo",
     "format": "Autoestudio",
-    "hours": null,
+    "hours": 5,
     "prerequisites": "Consulta los conocimientos previos en la institución de origen.",
     "sourceStatus": "Acceso mediante catálogo",
-    "checkedAt": null,
+    "checkedAt": "2026-12-13",
     "tags": [
       "TC",
       "CT",
@@ -526,7 +526,7 @@ export const courses = [
     "provider": "OIEA / IAEA",
     "level": "Intermedio",
     "language": "Español",
-    "url": "https://www.iaea.org/resources/rpop/resources/online-training",
+    "url": "https://www.iaea.org/resources/rpop/resources/online-training-in-radiation-protection",
     "description": "Explora la protección de pacientes y personal en procedimientos guiados por imagen.",
     "topics": [
       "Radiología intervencionista",
@@ -537,10 +537,10 @@ export const courses = [
     "certificate": "Por verificar",
     "availability": "A tu ritmo",
     "format": "Autoestudio",
-    "hours": null,
+    "hours": 2,
     "prerequisites": "Consulta los conocimientos previos en la institución de origen.",
     "sourceStatus": "Acceso mediante catálogo",
-    "checkedAt": null,
+    "checkedAt": "2026-12-13",
     "tags": [
       "fluoroscopia"
     ]
@@ -551,8 +551,8 @@ export const courses = [
     "area": "medicina",
     "provider": "OIEA / IAEA",
     "level": "Intermedio",
-    "language": "Por verificar",
-    "url": "https://www.iaea.org/resources/rpop/resources/online-training",
+    "language": "Español",
+    "url": "https://www.iaea.org/resources/rpop/resources/online-training-in-radiation-protection",
     "description": "Comprende el papel de los niveles de referencia al comparar prácticas de diagnóstico.",
     "topics": [
       "Niveles de referencia",
@@ -563,10 +563,10 @@ export const courses = [
     "certificate": "Por verificar",
     "availability": "A tu ritmo",
     "format": "Autoestudio",
-    "hours": null,
+    "hours": 7,
     "prerequisites": "Consulta los conocimientos previos en la institución de origen.",
     "sourceStatus": "Acceso mediante catálogo",
-    "checkedAt": null,
+    "checkedAt": "2026-12-13",
     "tags": [
       "NRD",
       "DRL",
@@ -580,7 +580,7 @@ export const courses = [
     "provider": "OIEA / IAEA",
     "level": "Inicial",
     "language": "Español",
-    "url": "https://www.iaea.org/resources/rpop/resources/online-training",
+    "url": "https://www.iaea.org/resources/rpop/resources/online-training-in-radiation-protection",
     "description": "Acércate a los principios de protección aplicados a equipos y procedimientos odontológicos.",
     "topics": [
       "Radiología dental",
@@ -591,10 +591,10 @@ export const courses = [
     "certificate": "Por verificar",
     "availability": "A tu ritmo",
     "format": "Autoestudio",
-    "hours": null,
+    "hours": 7,
     "prerequisites": "Consulta los conocimientos previos en la institución de origen.",
     "sourceStatus": "Acceso mediante catálogo",
-    "checkedAt": null,
+    "checkedAt": "2026-12-13",
     "tags": [
       "odontología"
     ]
@@ -606,7 +606,7 @@ export const courses = [
     "provider": "OIEA / IAEA",
     "level": "Intermedio",
     "language": "Español",
-    "url": "https://www.iaea.org/resources/rpop/resources/online-training",
+    "url": "https://www.iaea.org/resources/rpop/resources/online-training-in-radiation-protection",
     "description": "Explora la relación entre seguridad del paciente y calidad de los procedimientos de radioterapia.",
     "topics": [
       "Calidad de procesos",
@@ -617,10 +617,10 @@ export const courses = [
     "certificate": "Por verificar",
     "availability": "A tu ritmo",
     "format": "Autoestudio",
-    "hours": null,
+    "hours": 5,
     "prerequisites": "Consulta los conocimientos previos en la institución de origen.",
     "sourceStatus": "Acceso mediante catálogo",
-    "checkedAt": null,
+    "checkedAt": "2026-12-13",
     "tags": [
       "oncología"
     ]
@@ -920,25 +920,26 @@ export const courses = [
     "provider": "Texas A&M · NSSEP",
     "level": "Inicial",
     "language": "Inglés",
-    "url": "https://nsspi.tamu.edu/nssep/basic-nuclear-science-courses/basic-radiation-detection/",
+    "url": "https://nsspi.tamu.edu/nssep/basic-nuclear-science-courses/",
     "description": "Conecta los principios físicos de detección con las características de los instrumentos.",
     "topics": [
       "Interacción de la radiación",
       "Principios de detección",
       "Instrumentación"
     ],
-    "cost": "por-verificar",
+    "cost": "gratis",
     "certificate": "Por verificar",
     "availability": "Consultar institución",
     "format": "Autoestudio",
-    "hours": null,
+    "hours": 5,
     "prerequisites": "Consulta los conocimientos previos en la institución de origen.",
     "sourceStatus": "Fuente consultada",
-    "checkedAt": "2026-11-21",
+    "checkedAt": "2026-12-13",
     "tags": [
       "detectores",
       "espectrometría"
-    ]
+    ],
+    "note": "Busca Basic Radiation Detection. La institución recomienda Chrome o Safari para inscribirse."
   },
   {
     "id": 36,
@@ -961,13 +962,13 @@ export const courses = [
     "hours": 40,
     "prerequisites": "Consulta los conocimientos previos en la institución de origen.",
     "sourceStatus": "Fuente consultada",
-    "checkedAt": "2026-11-21",
+    "checkedAt": "2026-12-13",
     "tags": [
       "GUM",
       "metrología"
     ],
     "price": "R$ 1.035",
-    "note": "La convocatoria publicada cerró el 10 de noviembre de 2026. Se conserva como referencia; no se presupone una nueva edición."
+    "note": "Edición finalizada el 11 de diciembre de 2026. La inscripción cerró el 10 de noviembre. Se conserva como referencia."
   },
   {
     "id": 37,
@@ -1072,5 +1073,89 @@ export const courses = [
     "tags": [
       "22.251"
     ]
+  },
+  {
+    "id": 41,
+    "title": "Inteligencia artificial en la protección radiológica del paciente",
+    "area": "investigacion",
+    "provider": "OIEA / IAEA",
+    "level": "Intermedio",
+    "language": "Inglés",
+    "url": "https://www.iaea.org/resources/rpop/resources/online-training-in-radiation-protection",
+    "description": "Analiza cómo se evalúan herramientas de inteligencia artificial que apoyan la seguridad del paciente en imágenes médicas.",
+    "topics": [
+      "Inteligencia artificial",
+      "Seguridad del paciente",
+      "Evaluación de herramientas"
+    ],
+    "cost": "por-verificar",
+    "certificate": "Por verificar",
+    "availability": "A tu ritmo",
+    "format": "Autoestudio",
+    "hours": null,
+    "prerequisites": "Consulta los conocimientos previos en la institución de origen.",
+    "sourceStatus": "Acceso mediante catálogo",
+    "checkedAt": "2026-12-13",
+    "tags": [
+      "IA",
+      "AI"
+    ],
+    "note": "Busca «Artificial Intelligence in Radiation Protection of Patients» en la lista del OIEA. Se requiere una cuenta NUCLEUS."
+  },
+  {
+    "id": 42,
+    "title": "Protección radiológica en medicina nuclear",
+    "area": "medicina",
+    "provider": "OIEA / IAEA",
+    "level": "Intermedio",
+    "language": "Inglés",
+    "url": "https://www.iaea.org/resources/rpop/resources/online-training-in-radiation-protection",
+    "description": "Compara los principios de protección del paciente y del personal en aplicaciones diagnósticas y terapéuticas de medicina nuclear.",
+    "topics": [
+      "Normas internacionales",
+      "Protección del paciente",
+      "Protección ocupacional"
+    ],
+    "cost": "por-verificar",
+    "certificate": "Por verificar",
+    "availability": "A tu ritmo",
+    "format": "Autoestudio",
+    "hours": 21,
+    "prerequisites": "Consulta los conocimientos previos en la institución de origen.",
+    "sourceStatus": "Acceso mediante catálogo",
+    "checkedAt": "2026-12-13",
+    "tags": [
+      "OIEA",
+      "medicina nuclear"
+    ],
+    "note": "Busca «Radiation Protection in Nuclear Medicine» en la lista del OIEA. Se requiere una cuenta NUCLEUS. Incluye 21 clases y certificado al aprobar los cuestionarios."
+  },
+  {
+    "id": 43,
+    "title": "Protección radiológica en radiografía",
+    "area": "proteccion",
+    "provider": "OIEA / IAEA",
+    "level": "Intermedio",
+    "language": "Inglés",
+    "url": "https://www.iaea.org/resources/rpop/resources/online-training-in-radiation-protection",
+    "description": "Estudia la calidad de imagen y las causas de repetición de estudios radiográficos mediante clases breves.",
+    "topics": [
+      "Radiografía",
+      "Control de calidad",
+      "Análisis de repeticiones"
+    ],
+    "cost": "por-verificar",
+    "certificate": "Por verificar",
+    "availability": "A tu ritmo",
+    "format": "Autoestudio",
+    "hours": null,
+    "prerequisites": "Consulta los conocimientos previos en la institución de origen.",
+    "sourceStatus": "Acceso mediante catálogo",
+    "checkedAt": "2026-12-13",
+    "tags": [
+      "radiología",
+      "imagen"
+    ],
+    "note": "Busca «Tips and Tricks: Radiation Protection in Radiography» en la lista del OIEA. Se requiere una cuenta NUCLEUS. Cada tema dura aproximadamente una hora."
   }
 ];
